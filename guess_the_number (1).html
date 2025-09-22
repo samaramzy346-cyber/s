@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Guess the Number Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #808080;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        legend {
+            font-size: 40px;
+            color: #ffcc00;
+            background-color: #333;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        input {
+            padding: 15px;
+            font-size: 20px;
+            margin: 10px;
+            width: 100px;
+            text-align: center;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            margin: 10px;
+            background-color: #000;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+        button:active {
+            background-color: #00bfff;
+        }
+        p {
+            font-size: 24px;
+            color: red;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <legend>Guess the Number Game</legend>
+
+    <p>Guess a number between 1 and 10:</p>
+
+    <input type="number" id="guess" min="1" max="10">
+    <button onclick="checkGuess()">Guess</button>
+    <button onclick="resetGame()">Try Again</button>
+
+    <p id="message"></p>
+
+    <script>
+        let secretNumber = Math.floor(Math.random() * 10) + 1;
+        let attempts = 0;
+
+        function checkGuess() {
+            let userGuess = Number(document.getElementById("guess").value);
+            attempts++;
+            if(userGuess === secretNumber) {
+                document.getElementById("message").innerText = 
+                    "Congratulations! You guessed the correct number " + secretNumber + 
+                    " in " + attempts + " attempts.";
+            } else if(userGuess < secretNumber) {
+                document.getElementById("message").innerText = "Too low! Try again.";
+            } else if(userGuess > secretNumber) {
+                document.getElementById("message").innerText = "Too high! Try again.";
+            }
+        }
+
+        function resetGame() {
+            secretNumber = Math.floor(Math.random() * 10) + 1;
+            attempts = 0;
+            document.getElementById("message").innerText = "";
+            document.getElementById("guess").value = "";
+        }
+    </script>
+
+</body>
+</html>
